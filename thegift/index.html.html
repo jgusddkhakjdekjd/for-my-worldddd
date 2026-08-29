@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Sweet Girl </title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-sage: #e9edc9;
+      --card-sage: #ccd5ae;
+      --sage-dark: #6b705c;
+      --sage-accent: #a3b18a;
+      --deep-green: #3a5a40;
+      --soft-white: #fefae0;
+      --heart-pink: #ffb7b2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      background-color: var(--bg-sage);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--deep-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* LOCK SCREEN OVERLAY STYLES */
+    .lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-sage);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+      transition: opacity 0.5s ease;
+    }
+
+    .lock-card {
+      background: var(--soft-white);
+      border: 3px dashed var(--deep-green);
+      border-radius: 24px;
+      padding: 35px 25px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(58, 90, 64, 0.15);
+    }
+
+    .lock-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2.5rem;
+      color: var(--deep-green);
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .lock-desc {
+      font-size: 1rem;
+      color: var(--sage-dark);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--sage-accent);
+      border-radius: 25px;
+      font-size: 1.05rem;
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      outline: none;
+      margin-bottom: 15px;
+      background: #fff;
+      color: var(--deep-green);
+    }
+
+    .pass-input:focus {
+      border-color: var(--deep-green);
+    }
+
+    .error-msg {
+      color: #e63946;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+      font-weight: 600;
+    }
+
+    /* MAIN CONTENT WRAPPER (HIDDEN INITIALLY) */
+    .container {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      display: none; /* Revealed on password unlock */
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-title {
+      font-family: 'Caveat', cursive;
+      color: var(--deep-green);
+      font-size: 3rem;
+      margin-bottom: 0px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--sage-dark);
+      margin-bottom: 25px;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* GENERAL CARD STYLING */
+    .card {
+      background: var(--card-sage);
+      border: 3px dashed var(--deep-green);
+      border-radius: 24px;
+      padding: 25px 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 20px rgba(58, 90, 64, 0.12);
+      position: relative;
+    }
+
+    /* CARD 1: THE HUG BEAR */
+    .hug-card {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+
+    .hug-card:hover {
+      transform: scale(1.02);
+    }
+
+    .card-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep-green);
+      margin-bottom: 10px;
+    }
+
+    .bear-wrapper {
+      position: relative;
+      width: 120px;
+      height: 130px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bear-body {
+      width: 70px;
+      height: 90px;
+      background: #faedcd;
+      border: 3px solid #d4a373;
+      border-radius: 35px 35px 25px 25px;
+      position: relative;
+    }
+
+    .bear-body::before, .bear-body::after {
+      content: '';
+      position: absolute;
+      top: -10px;
+      width: 22px;
+      height: 22px;
+      background: #faedcd;
+      border: 3px solid #d4a373;
+      border-radius: 50%;
+    }
+    .bear-body::before { left: -5px; }
+    .bear-body::after { right: -5px; }
+
+    .bear-snout {
+      width: 30px;
+      height: 22px;
+      background: #fff;
+      border: 2px solid #d4a373;
+      border-radius: 50%;
+      position: absolute;
+      top: 35px;
+      left: 18px;
+    }
+
+    .bear-nose {
+      width: 8px;
+      height: 6px;
+      background: #d4a373;
+      border-radius: 50%;
+      margin: 4px auto 0;
+    }
+
+    .bear-eyes {
+      position: absolute;
+      top: 25px;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 12px;
+      box-sizing: border-box;
+    }
+
+    .bear-eyes::before, .bear-eyes::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #d4a373;
+      border-radius: 50%;
+    }
+
+    .arm {
+      width: 35px;
+      height: 16px;
+      background: #faedcd;
+      border: 3px solid #d4a373;
+      border-radius: 10px;
+      position: absolute;
+      top: 45px;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .arm.left {
+      left: 2px;
+      transform-origin: left center;
+      transform: rotate(60deg);
+    }
+
+    .arm.right {
+      right: 2px;
+      transform-origin: right center;
+      transform: rotate(-60deg);
+    }
+
+    .hug-card.open .arm.left {
+      transform: rotate(-25deg) scaleX(1.3);
+    }
+
+    .hug-card.open .arm.right {
+      transform: rotate(25deg) scaleX(1.3);
+    }
+
+    .hug-result {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--deep-green);
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .hug-card.open .hug-result {
+      opacity: 1;
+    }
+
+    .hint-text {
+      font-size: 0.85rem;
+      color: var(--sage-dark);
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    /* BUTTON STYLES */
+    .custom-btn {
+      background: var(--deep-green);
+      color: var(--soft-white);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(58, 90, 64, 0.3);
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .custom-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* FLOATING HEARTS / KISSES ANIMATION */
+    .floating-kiss {
+      position: fixed;
+      font-size: 2rem;
+      user-select: none;
+      pointer-events: none;
+      animation: floatUp 2s linear forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+    }
+
+    /* DEEP LOVE LETTER */
+    .letter-card {
+      background: var(--soft-white);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: left;
+      line-height: 1.85;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 2px solid var(--card-sage);
+    }
+
+    .letter-card h2 {
+      text-align: center;
+      color: var(--deep-green);
+      font-family: 'Caveat', cursive;
+      font-size: 2.3rem;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .letter-text {
+      font-size: 1.05rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .compliment-output {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--deep-green);
+      min-height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    /* MUSIC SECTION UNDER THE LETTER */
+    .music-player-section {
+      background: var(--card-sage);
+      border: 3px dashed var(--deep-green);
+      border-radius: 24px;
+      padding: 30px 20px;
+      margin-top: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 20px rgba(58, 90, 64, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .music-circle-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .music-circle {
+      width: 90px;
+      height: 90px;
+      background: var(--deep-green);
+      color: var(--soft-white);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2.2rem;
+      box-shadow: 0 4px 15px rgba(58, 90, 64, 0.3);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s;
+    }
+
+    .music-ring {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      border: 3px solid var(--deep-green);
+      border-radius: 50%;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .playing .music-ring {
+      animation: pulseRing 1.8s infinite ease-out;
+    }
+
+    .playing .music-circle {
+      animation: rotateDisc 4s linear infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    @keyframes rotateDisc {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .note-particle {
+      position: absolute;
+      font-size: 1.4rem;
+      color: var(--deep-green);
+      pointer-events: none;
+      animation: floatNote 2.2s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes floatNote {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-70px) translateX(var(--drift)) scale(1.2); opacity: 0; }
+    }
+
+    /* ENVELOPE SECTION (HIDDEN UNTIL MUSIC PLAYS) */
+    .envelope-section {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      margin-bottom: 50px;
+    }
+
+    .envelope-section.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    .envelope-card {
+      background: var(--soft-white);
+      border: 3px solid var(--sage-accent);
+      border-radius: 20px;
+      padding: 30px 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .envelope-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      transition: transform 0.3s;
+    }
+
+    .envelope-card:hover .envelope-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .poetic-letter {
+      display: none;
+      margin-top: 20px;
+      text-align: left;
+      line-height: 2;
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem;
+      color: var(--deep-green);
+      border-top: 2px dashed var(--sage-accent);
+      padding-top: 20px;
+      animation: fadeInText 1s forwards;
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD LOCK SCREEN -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <h2 class="lock-title">Private Vault 🔒</h2>
+      <p class="lock-desc">Enter the secret key to unlock your surprise...</p>
+      <input type="text" id="passInput" class="pass-input" placeholder="What do I call you? 😉" autocomplete="off" onkeypress="handleKeyPress(event)">
+      <button class="custom-btn" onclick="checkPassword()">Unlock ❤️</button>
+      <div class="error-msg" id="errorMsg">Incorrect key! Try what I always call you... 🥺</div>
+    </div>
+  </div>
+
+  <audio id="bgSong" preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- MAIN PAGE CONTENT (REVEALED AFTER UNLOCK) -->
+  <div class="container" id="mainContent">
+    <h1 class="header-title">Early Birthday Surprise </h1>
+    <p class="subtitle">A little safe corner made only for you...</p>
+
+    <div class="card hug-card" id="hugCard" onclick="toggleHug()">
+      <div class="card-heading" id="hugTopText">when you need a hug...</div>
+      
+      <div class="bear-wrapper">
+        <div class="bear-body">
+          <div class="bear-eyes"></div>
+          <div class="bear-snout">
+            <div class="bear-nose"></div>
+          </div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+        </div>
+      </div>
+
+      <div class="hug-result" id="hugBottomText">giving you a big, long hug! 💚</div>
+      <div class="hint-text" id="hugHint">(tap to open)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">Miss me right now? 💋</div>
+      <p style="font-size: 0.95rem; color: #555;">Tap the button to get kissed and held tight!</p>
+      <button class="custom-btn" onclick="sendKisses(event)">Send Me Kisses 😘</button>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">Whenever you feel low...</div>
+      <button class="custom-btn" onclick="nextCompliment()">Tap for a Reminder ✨</button>
+      <div class="compliment-output" id="complimentText">You are absolute perfection, flaws and all.</div>
+    </div>
+
+    <div class="letter-card">
+      <h2>For My Whole Universe 💌</h2>
+      <div class="letter-text">
+        <p>My sweet girl.</p>
+        <p>Ik you insisted on not getting any physical gifts but there was no way I was going to let your birthday pass without showing you how deeply loved and cherished you are.</p>
+        <p>Whenever the world gets too loud, whenever you feel left out, tired, or overwhelmed, I want you to open this page and remember that you have a home right here with me. You don't have to be perfect, you don't have to carry anything alone, and you don't ever have to doubt how much you mean to me.</p>
+        <p>In my eyes, you are absolute perfection flaws and all. Seeing your smile and hearing your voice is my favorite part of living. I love you more than words can ever express, and I am all yours, today and every day after.</p>
+        <p style="text-align: right; font-weight: 700; color: var(--deep-green); margin-top: 25px; font-family: 'Caveat', cursive; font-size: 1.6rem;">
+          Forever & always yours ❤️
+        </p>
+      </div>
+    </div>
+
+    <div class="music-player-section" id="playerContainer">
+      <div class="card-heading">Listen close baby... 🎶</div>
+      
+      <div class="music-circle-container">
+        <div class="music-ring"></div>
+        <div class="music-circle">🎵</div>
+      </div>
+
+      <button class="custom-btn" id="songBtn" onclick="toggleSong()">Play the song that I made for you 🎵</button>
+    </div>
+
+    <div class="envelope-section" id="envelopeSection">
+      <div class="envelope-card" onclick="openPoeticEnvelope()">
+        <div class="envelope-icon" id="envIcon">✉️</div>
+        <div class="card-heading" id="envTitle">I have one more secret for you...</div>
+        <div class="hint-text" id="envHint">(tap to unseal the letter)</div>
+
+        <div class="poetic-letter" id="poeticLetter">
+          <p>If love was a whisper, I’d speak it soft into your ear every night...</p>
+          <p>If peace was a place, it would be right here, wrapped up in my arms.</p>
+          <p>You are the quiet poetry in my chaotic days, the sweetest melody playing endlessly in my mind. No matter where life takes us, or how heavy the world feels, my heart is anchored completely to yours.</p>
+          <p>You are my home, my favorite view, and my forever choice. Happy Birthday Week, my gorgeous girl.❤️✨</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* PASSWORD LOCK SCREEN LOGIC */
+    const targetPassword = "my beautiful girl";
+
+    function checkPassword() {
+      const input = document.getElementById('passInput').value.trim().toLowerCase();
+      const errorMsg = document.getElementById('errorMsg');
+      const lockScreen = document.getElementById('lockScreen');
+      const mainContent = document.getElementById('mainContent');
+
+      if (input === targetPassword) {
+        lockScreen.style.opacity = '0';
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+          mainContent.style.display = 'block';
+        }, 500);
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function handleKeyPress(e) {
+      if (e.key === 'Enter') {
+        checkPassword();
+      }
+    }
+
+    /* AUDIO CONTROLLER WITH CUSTOM LOOP & SLOW FADEOUT */
+    const audio = document.getElementById('bgSong');
+    const songBtn = document.getElementById('songBtn');
+    const playerContainer = document.getElementById('playerContainer');
+    const envelopeSection = document.getElementById('envelopeSection');
+    
+    let noteInterval = null;
+    let fadeInterval = null;
+
+    let loopCount = 0;
+    const loopJumpBackTo = 42; 
+    const loopTriggerAt = 51;  
+    const playLoopForMs = 20000; 
+
+    audio.volume = 0.8; 
+
+    function toggleSong() {
+      if (audio.paused) {
+        audio.currentTime = 0; 
+        loopCount = 0;
+        audio.volume = 0.8;
+        
+        audio.play().then(() => {
+          songBtn.innerText = "Pause the song ⏸";
+          playerContainer.classList.add('playing');
+          startFloatingNotes();
+
+          // Reveal Envelope and smoothly scroll down to show it
+          envelopeSection.classList.add('visible');
+          setTimeout(() => {
+            envelopeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 400);
+
+        }).catch(err => console.log("Audio play issue: ", err));
+      } else {
+        pauseSong();
+      }
+    }
+
+    function pauseSong() {
+      audio.pause();
+      if (fadeInterval) clearInterval(fadeInterval);
+      songBtn.innerText = "Play the song that I made for you 🎵";
+      playerContainer.classList.remove('playing');
+      stopFloatingNotes();
+    }
+
+    audio.addEventListener('timeupdate', function() {
+      if (audio.currentTime >= loopTriggerAt && loopCount === 0) {
+        audio.currentTime = loopJumpBackTo; 
+        loopCount++;
+
+        setTimeout(() => {
+          fadeOutMusic();
+        }, playLoopForMs);
+      }
+    });
+
+    function fadeOutMusic() {
+      if (fadeInterval) clearInterval(fadeInterval);
+      
+      fadeInterval = setInterval(() => {
+        if (audio.volume > 0.05) {
+          audio.volume -= 0.05;
+        } else {
+          audio.volume = 0;
+          pauseSong();
+          clearInterval(fadeInterval);
+        }
+      }, 500);
+    }
+
+    /* UNSEAL POETIC ENVELOPE ON TAP */
+    function openPoeticEnvelope() {
+      const letter = document.getElementById('poeticLetter');
+      const icon = document.getElementById('envIcon');
+      const title = document.getElementById('envTitle');
+      const hint = document.getElementById('envHint');
+
+      letter.style.display = 'block';
+      icon.innerText = '💌';
+      title.innerText = 'For Your Heart Only';
+      if (hint) hint.style.display = 'none';
+
+      letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function startFloatingNotes() {
+      const notes = ['🎶', '🎵', '🎼', '✨', '💚'];
+      const circleContainer = document.querySelector('.music-circle-container');
+      
+      noteInterval = setInterval(() => {
+        const note = document.createElement('div');
+        note.className = 'note-particle';
+        note.innerText = notes[Math.floor(Math.random() * notes.length)];
+        
+        const drift = (Math.random() * 60 - 30) + 'px';
+        note.style.setProperty('--drift', drift);
+        note.style.left = (Math.random() * 40 + 40) + 'px';
+        
+        circleContainer.appendChild(note);
+        setTimeout(() => note.remove(), 2200);
+      }, 600);
+    }
+
+    function stopFloatingNotes() {
+      if (noteInterval) clearInterval(noteInterval);
+    }
+
+    /* HUG CARD TOGGLE */
+    function toggleHug() {
+      const card = document.getElementById('hugCard');
+      const topText = document.getElementById('hugTopText');
+      const hint = document.getElementById('hugHint');
+      
+      card.classList.toggle('open');
+      if (card.classList.contains('open')) {
+        topText.innerText = "I'm right here to...";
+        hint.innerText = "(tap to close)";
+      } else {
+        topText.innerText = "when you need a hug...";
+        hint.innerText = "(tap to open)";
+      }
+    }
+
+    /* FLOATING KISSES */
+    function sendKisses(e) {
+      const icons = ['💋', '💚', '✨', '🥺', '🫂', '❤️'];
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          const kiss = document.createElement('div');
+          kiss.className = 'floating-kiss';
+          kiss.innerText = icons[Math.floor(Math.random() * icons.length)];
+          kiss.style.left = (e.clientX || window.innerWidth / 2) + (Math.random() * 80 - 40) + 'px';
+          kiss.style.top = (e.clientY || window.innerHeight / 2) + 'px';
+          document.body.appendChild(kiss);
+          setTimeout(() => kiss.remove(), 2000);
+        }, i * 150);
+      }
+    }
+
+    /* REMINDER GENERATOR */
+    const compliments = [
+      "You are looking at absolute art every single time you look in the mirror.",
+      "Your voice is my absolute favorite sound in the whole world.",
+      "Even on your hardest days, you are the sweetest soul on this planet.",
+      "I am the luckiest guy alive just to be the one who gets to hold you.",
+      "You have the softest, most genuine heart I've ever known.",
+      "You don't need validation from anyone else—you are already everything to me."
+    ];
+
+    let compIndex = 0;
+    function nextCompliment() {
+      compIndex = (compIndex + 1) % compliments.length;
+      document.getElementById('complimentText').innerText = compliments[compIndex];
+    }
+  </script>
+</body>
+</html>
